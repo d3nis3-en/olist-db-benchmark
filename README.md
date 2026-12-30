@@ -43,8 +43,7 @@ Import-Csv .\mongodb_olist_results.csv | Format-Table
 
 # 2. TiDB
 docker run -d --name olist-tidb -p 4000:4000 -v olist_tidb_data:/tmp/tidb pingcap/tidb:latest --store=unistore --path=/tmp/tidb
-# Note: this CLI check failed in the container (exec: "mysql": executable file not found in $PATH)
-docker exec -it olist-tidb mysql -h 127.0.0.1 -P 4000 -u root -e "CREATE DATABASE IF NOT EXISTS olist_bench;"
+
 python .\benchmark_olist.py --csv .\olist_order_level.csv --db tidb --repeats 5 --output .\tidb_olist_results.csv
 
 Import-Csv .\tidb_olist_results.csv |
